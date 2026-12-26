@@ -22,9 +22,16 @@ need(Array.isArray(c.links), `"links" must be a list`);
 need(Array.isArray(c.sections), `"sections" must be a list`);
 need(Array.isArray(c.cv?.sections), `"cv" needs a "sections" list`);
 need(existsSync(join(root, "public", c.cv.pdf ?? "missing")), `"cv.pdf" must name a file in public/`);
+need(Array.isArray(c.videos), `"videos" must be a list`);
+for (const v of c.videos) {
+  need(v.title && v.text && v.width > 0 && v.height > 0, `video "${v.file}" needs a "title", "text", "width" and "height"`);
+  need(/^[\w-]+$/.test(v.file ?? "") && ["mp4", "jpg"].every((e) => existsSync(join(root, "public/videos", `${v.file}.${e}`))),
+    `video "${v.file}" needs an .mp4 and a .jpg in public/videos/`);
+  need(v.url === undefined || isUrl(v.url), `bad url in video "${v.file}": ${v.url}`);
+}
 for (const l of c.links) {
-  // A link is a full url, or the name of a file in public/ or cv.html.
-  const ok = isUrl(l.url) || l.url === "cv.html" || (/^[\w.-]+$/.test(l.url ?? "") && existsSync(join(root, "public", l.url)));
+  // A link is a full url, or the name of a file in public/, cv.html or videos.html.
+  const ok = isUrl(l.url) || ["cv.html", "videos.html"].includes(l.url) || (/^[\w.-]+$/.test(l.url ?? "") && existsSync(join(root, "public", l.url)));
   need(l.label && ok, `link "${l.label}" needs a label and a full url, or a file name in public/`);
 }
 for (const s of [...c.sections, ...c.cv.sections]) {
@@ -53,7 +60,7 @@ const person = {
   url: c.url,
   email: c.email,
   description,
-  sameAs: c.links.filter((l) => l.label !== "CV").map((l) => l.url),
+  sameAs: c.links.filter((l) => isUrl(l.url)).map((l) => l.url),
 };
 
 const itemHtml = (i) =>
@@ -122,6 +129,22 @@ const cv = page({
 ${sectionsHtml(c.cv.sections)}`,
 });
 
+// preload="none": a video downloads only when someone presses play.
+const videos = page({
+  title: `Videos — ${c.name}`,
+  description: `Simulation videos by ${c.name}.`,
+  path: "videos.html",
+  main: `<h1><a href="index.html">${esc(c.name)}</a></h1>
+<section>
+<h2>Videos</h2>
+${c.videos.map((v) => `<div class="entry">
+<h3>${esc(v.title)}</h3>
+<p>${rich(v.text)}${v.url ? ` ${link("Paper", v.url)}` : ""}</p>
+<video controls muted loop playsinline preload="none" width="${v.width}" height="${v.height}" poster="videos/${v.file}.jpg" src="videos/${v.file}.mp4" aria-label="${esc(v.title)}"></video>
+</div>`).join("\n")}
+</section>`,
+});
+
 // Plain text copy for AI assistants (llmstxt.org).
 const itemText = (i) =>
   i.text
@@ -139,6 +162,10 @@ ${[...c.sections, ...c.cv.sections]
   .map((s) => `## ${s.title}\n\n${s.items.map(itemText).join("\n")}`)
   .join("\n\n")}
 
+## Videos
+
+${c.videos.map((v) => `- ${v.title}: ${v.text}${v.url ? ` ${v.url}` : ""}`).join("\n")}
+
 Last update: ${c.updated}
 `;
 
@@ -147,17 +174,27 @@ mkdirSync(dist);
 cpSync(join(root, "public"), dist, { recursive: true });
 writeFileSync(join(dist, "index.html"), home);
 writeFileSync(join(dist, "cv.html"), cv);
+writeFileSync(join(dist, "videos.html"), videos);
 writeFileSync(join(dist, "llms.txt"), llms);
 console.log("Built dist/");
 
 if (process.argv.includes("--serve")) {
-  const types = { ".html": "text/html", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".txt": "text/plain", ".pdf": "application/pdf" };
+  const types = { ".html": "text/html", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".txt": "text/plain", ".pdf": "application/pdf", ".jpg": "image/jpeg", ".mp4": "video/mp4" };
   createServer((req, res) => {
     const path = new URL(req.url, "http://localhost").pathname;
     try {
       const file = join(dist, path === "/" ? "index.html" : decodeURIComponent(path));
       const body = readFileSync(file);
-      res.writeHead(200, { "Content-Type": `${types[extname(file)] ?? "application/octet-stream"}; charset=utf-8` });
+      const type = types[extname(file)] ?? "application/octet-stream";
+      // Safari only plays video from servers that can send part of a file.
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
+      if (range && +range[1] < body.length) {
+        const start = +range[1];
+        const end = Math.min(range[2] ? +range[2] : Infinity, body.length - 1);
+        res.writeHead(206, { "Content-Type": type, "Accept-Ranges": "bytes", "Content-Range": `bytes ${start}-${end}/${body.length}` });
+        return res.end(body.subarray(start, end + 1));
+      }
+      res.writeHead(200, { "Content-Type": type.startsWith("text/") ? `${type}; charset=utf-8` : type, "Accept-Ranges": "bytes" });
       res.end(body);
     } catch {
       res.writeHead(404).end("Not found");

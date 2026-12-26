@@ -1,13 +1,14 @@
 # shaunakshende.com
 
-Shaunak Shende's personal website: two static pages (home and CV), no packages.
+Shaunak Shende's personal website: three static pages (home, CV and Videos), no packages.
 
 ## Where things are
 
-- `content.json`: every word and link on the site. Most requests only touch this file. `sections` is the home page; `cv.sections` is the CV page, where publications live.
+- `content.json`: every word and link on the site. Most requests only touch this file. `sections` is the home page; `cv.sections` is the CV page, where publications live. `videos` is the Videos page.
 - `public/style.css`: the design. Fonts, colors and page width are the variables at the top.
 - `public/`: files copied to the site as they are (favicon, and `cv.pdf`, the public CV). A link in `content.json` can name one of these files.
-- `build.mjs`: turns `content.json` into `dist/index.html`, `dist/cv.html` and `dist/llms.txt`.
+- `public/videos/`: each video as `name.mp4` (H.264, no sound, about 1 MB or less) and `name.jpg`, the still shown before it plays. Only published work.
+- `build.mjs`: turns `content.json` into `dist/index.html`, `dist/cv.html`, `dist/videos.html` and `dist/llms.txt`.
 - `dist/`: generated. Never edit it.
 
 ## Making a change

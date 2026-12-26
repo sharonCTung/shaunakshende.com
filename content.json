@@ -10,6 +10,10 @@
       "url": "cv.html"
     },
     {
+      "label": "Videos",
+      "url": "videos.html"
+    },
+    {
       "label": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=01SL3UYAAAAJ&hl=en"
     },
@@ -231,5 +235,55 @@
         ]
       }
     ]
-  }
+  },
+  "videos": [
+    {
+      "file": "naturally-sharpened-undex",
+      "width": 600,
+      "height": 293,
+      "title": "Naturally sharpened underwater explosion",
+      "text": "2D detonation of TNT in water. Left panel: phase variable; right panel: density. The left half of each panel is without sharpening and the right half is with natural sharpening.",
+      "url": "https://doi.org/10.1007/s00466-025-02654-w"
+    },
+    {
+      "file": "aluminum-shell-undex",
+      "width": 400,
+      "height": 537,
+      "title": "Underwater explosion near an aluminum shell",
+      "text": "A curved aluminum shell (112 mm radius) deforms as the explosive gas bubble expands.",
+      "url": "https://doi.org/10.1007/s00466-025-02607-3"
+    },
+    {
+      "file": "composite-shell-damage",
+      "width": 600,
+      "height": 399,
+      "title": "Damage in a composite shell",
+      "text": "Fiber (left) and cohesive (right) damage in a multi-layer composite shell after an underwater explosion at a standoff distance of 152 mm.",
+      "url": "https://doi.org/10.1007/s00466-025-02607-3"
+    },
+    {
+      "file": "tnt-detonation-2d",
+      "width": 480,
+      "height": 508,
+      "title": "Level-set simulation of an underwater explosion",
+      "text": "2D detonation of TNT. Fluid density, with the boundary between explosive products and water in white.",
+      "url": "https://doi.org/10.1016/j.cma.2023.116324"
+    },
+    {
+      "file": "concrete-blast-thin-slab",
+      "width": 560,
+      "height": 525,
+      "title": "Air blast on a thin concrete slab",
+      "text": "A point charge perforates a 16 cm slab. Fluid pressure in the background and damage on the concrete.",
+      "url": "https://doi.org/10.1142/S0218202522500580"
+    },
+    {
+      "file": "concrete-blast-thick-slab",
+      "width": 560,
+      "height": 498,
+      "title": "Air blast on a thick concrete slab",
+      "text": "A point charge on a 32 cm slab. Fluid pressure in the background and principal strain on the concrete.",
+      "url": "https://doi.org/10.1142/S0218202522500580"
+    }
+  ]
 }

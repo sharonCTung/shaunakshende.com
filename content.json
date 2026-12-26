@@ -10,10 +10,6 @@
       "url": "cv.html"
     },
     {
-      "label": "Videos",
-      "url": "videos.html"
-    },
-    {
       "label": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=01SL3UYAAAAJ&hl=en"
     },
@@ -242,7 +238,7 @@
       "width": 600,
       "height": 293,
       "title": "Naturally sharpened underwater explosion",
-      "text": "2D detonation of TNT in water. Left panel: phase variable; right panel: density. The left half of each panel is without sharpening and the right half is with natural sharpening.",
+      "text": "A 2.5 cm TNT charge detonates underwater, and the gas bubble expands, collapses and expands again. The left panel shows the phase variable that separates explosive gas from water; the right panel shows density. In each panel, the left half has no sharpening and the right half uses our naturally sharpened formulation, which keeps the interface much crisper without changing the overall flow.",
       "url": "https://doi.org/10.1007/s00466-025-02654-w"
     },
     {
@@ -250,7 +246,7 @@
       "width": 400,
       "height": 537,
       "title": "Underwater explosion near an aluminum shell",
-      "text": "A curved aluminum shell (112 mm radius) deforms as the explosive gas bubble expands.",
+      "text": "An RP-87 charge detonates 55 mm from a thin, air-backed 6061-T6 aluminum shell with a 112 mm radius of curvature. The shock wave hits the shell first; the gas bubble then grows until it touches the structure. The simulations were compared with measured shell displacements from experiments.",
       "url": "https://doi.org/10.1007/s00466-025-02607-3"
     },
     {
@@ -258,7 +254,7 @@
       "width": 600,
       "height": 399,
       "title": "Damage in a composite shell",
-      "text": "Fiber (left) and cohesive (right) damage in a multi-layer composite shell after an underwater explosion at a standoff distance of 152 mm.",
+      "text": "Damage in a multi-layer composite shell after an underwater explosion 152 mm away, from intact (blue) to fully damaged (red). Fiber damage in the layers is on the left, and cohesive damage between the layers is on the right. The bonds between layers fail first, starting near the restrained edges and moving inward, while fiber damage starts at the corners.",
       "url": "https://doi.org/10.1007/s00466-025-02607-3"
     },
     {
@@ -266,7 +262,7 @@
       "width": 480,
       "height": 508,
       "title": "Level-set simulation of an underwater explosion",
-      "text": "2D detonation of TNT. Fluid density, with the boundary between explosive products and water in white.",
+      "text": "A semicircular TNT charge with a 2.5 cm radius detonates in a 0.5 m water-filled chamber. Color shows fluid density, and the white line marks the boundary between explosive gas and water. This level-set approach closely matches a particle-based method (IGA-MPM) and is much more efficient because it does not track particles through the flow.",
       "url": "https://doi.org/10.1016/j.cma.2023.116324"
     },
     {
@@ -274,7 +270,7 @@
       "width": 560,
       "height": 525,
       "title": "Air blast on a thin concrete slab",
-      "text": "A point charge perforates a 16 cm slab. Fluid pressure in the background and damage on the concrete.",
+      "text": "A 0.5 kg TNT point charge detonates on a 16 cm concrete slab. The background shows air pressure, and the slab is colored by damage. A crater on the front face and spall on the back face grow toward each other until the slab is almost completely perforated. The fluid is modeled with isogeometric analysis and the concrete with peridynamics, a meshfree method that handles fracture and fragmentation.",
       "url": "https://doi.org/10.1142/S0218202522500580"
     },
     {
@@ -282,7 +278,7 @@
       "width": 560,
       "height": 498,
       "title": "Air blast on a thick concrete slab",
-      "text": "A point charge on a 32 cm slab. Fluid pressure in the background and principal strain on the concrete.",
+      "text": "The same 0.5 kg charge on a slab twice as thick, 32 cm. The background shows air pressure, and the slab is colored by principal strain. The shock is more diffuse by the time it reaches the back face, so the slab cracks and bulges there (minor spall) but is not breached.",
       "url": "https://doi.org/10.1142/S0218202522500580"
     }
   ]

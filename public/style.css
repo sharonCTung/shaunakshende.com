@@ -35,8 +35,8 @@ section + section h2 { margin-top: 72px; }
 
 .links { margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.3; }
 .links li { margin-bottom: 8px; }
-/* The CV and Videos links stand apart from the links below them. */
-.links li:nth-child(2):not(:last-child) { margin-bottom: 24px; }
+/* The CV link stands apart from the links below it. */
+.links li:first-child:not(:last-child) { margin-bottom: 24px; }
 
 .item { margin: 0 0 16px; }
 

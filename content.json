@@ -6,16 +6,16 @@
   "bio": "Computational scientist specializing in finite element analysis, fluid–structure interaction and GPU/high-performance computing (C++, CUDA, MPI). R&D scientist and engineer at Sandia National Laboratories. PhD, Brown University, 2025.",
   "links": [
     {
-      "label": "CV",
-      "url": "cv.html"
-    },
-    {
       "label": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=01SL3UYAAAAJ&hl=en"
     },
     {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/shaunak-shende-aa1438125/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/shaunakshende"
     }
   ],
   "email": "shaunak_shende@alumni.brown.edu",

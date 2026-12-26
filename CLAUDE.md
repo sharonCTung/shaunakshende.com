@@ -4,7 +4,7 @@ Shaunak Shende's personal website: two static pages (home and CV), no packages.
 
 ## Where things are
 
-- `content.json`: every word and link on the site. Most requests only touch this file. `sections` is the home page; `cv.sections` is the CV page, where publications live. `videos` is the Videos section on the home page, under the links.
+- `content.json`: every word and link on the site. Most requests only touch this file. `sections` is the home page; `cv.sections` is the CV page, where publications live. `videos` is the Simulations section on the home page, under the links.
 - `public/style.css`: the design. Fonts, colors and page width are the variables at the top.
 - `public/`: files copied to the site as they are (favicon, and `cv.pdf`, the public CV). A link in `content.json` can name one of these files.
 - `public/videos/`: each video as `name.mp4` (H.264, no sound, about 1 MB or less) and `name.jpg`, the still shown before it plays. Only published work.

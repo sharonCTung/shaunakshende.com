@@ -80,7 +80,7 @@ const sectionsHtml = (sections) =>
 
 // preload="none": a video downloads only when someone presses play.
 const videosHtml = `<section>
-<h2>Videos</h2>
+<h2>Simulations</h2>
 ${c.videos.map((v) => `<div class="entry">
 <h3>${esc(v.title)}</h3>
 <p>${rich(v.text)}${v.url ? ` ${link("Paper", v.url)}` : ""}</p>
@@ -92,7 +92,7 @@ ${c.videos.map((v) => `<div class="entry">
 // so browsers never show an old copy. The PNG is for browsers without SVG icons.
 const icon = `data:image/svg+xml,${encodeURIComponent(readFileSync(join(root, "public/icon-dachshund.svg"), "utf8"))}`;
 
-const page = ({ title, description, path, main }) => `<!DOCTYPE html>
+const page = ({ title, description, path, header, main }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -107,10 +107,19 @@ const page = ({ title, description, path, main }) => `<!DOCTYPE html>
 <script type="application/ld+json">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>
 </head>
 <body${path === "cv.html" ? ' class="cv"' : ""}>
+<header>
+${header}
+</header>
 <main>
 ${main}
 </main>
 <footer>⊛ ${esc(c.name)}, last update: ${m}/${d}/${y}</footer>
+<script>
+// Shows the line under the header once the page is scrolled.
+const line = () => document.querySelector("header").classList.toggle("scrolled", scrollY > 0);
+addEventListener("scroll", line, { passive: true });
+line();
+</script>
 </body>
 </html>
 `;
@@ -119,8 +128,9 @@ const home = page({
   title: `${c.name} — ${c.tagline}`,
   description,
   path: "",
-  main: `<h1>${esc(c.name)}</h1>
-<p class="bio">${rich(c.bio)}</p>
+  header: `<h1><a href="#">${esc(c.name)}</a></h1>
+<a href="cv.html">CV</a>`,
+  main: `<p class="bio">${rich(c.bio)}</p>
 <ul class="links">
 ${c.links.map((l) => `<li>${link(l.label, l.url)}</li>`).join("\n")}
 <li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>
@@ -133,11 +143,9 @@ const cv = page({
   title: `CV — ${c.name}`,
   description: `CV of ${c.name}. ${description}`,
   path: "cv.html",
-  main: `<h1><a href="index.html">${esc(c.name)}</a></h1>
-<ul class="links">
-<li><a href="${esc(c.cv.pdf)}" target="_blank" rel="noopener">View CV (PDF)</a></li>
-</ul>
-${sectionsHtml(c.cv.sections)}`,
+  header: `<h1><a href="index.html">${esc(c.name)}</a></h1>
+<a href="${esc(c.cv.pdf)}" target="_blank" rel="noopener">View CV (PDF)</a>`,
+  main: sectionsHtml(c.cv.sections),
 });
 
 // Plain text copy for AI assistants (llmstxt.org).
@@ -151,13 +159,14 @@ const llms = `# ${c.name}
 
 - Website: ${c.url}
 - Email: ${c.email}
+- [CV](${new URL("cv.html", c.url).href})
 ${c.links.map((l) => `- [${l.label}](${l.url})`).join("\n")}
 
 ${[...c.sections, ...c.cv.sections]
   .map((s) => `## ${s.title}\n\n${s.items.map(itemText).join("\n")}`)
   .join("\n\n")}
 
-## Videos
+## Simulations
 
 ${c.videos.map((v) => `- ${v.title}: ${v.text}${v.url ? ` ${v.url}` : ""}`).join("\n")}
 

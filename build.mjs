@@ -18,6 +18,7 @@ for (const key of ["name", "tagline", "url", "bio", "email"]) {
   need(typeof c[key] === "string" && c[key], `"${key}" is missing`);
 }
 need(/^\d{4}-\d{2}-\d{2}$/.test(c.updated), `"updated" must look like 2026-12-25`);
+need(c.shareText, `"shareText" is missing`);
 need(Array.isArray(c.links), `"links" must be a list`);
 need(Array.isArray(c.sections), `"sections" must be a list`);
 need(Array.isArray(c.cv?.sections), `"cv" needs a "sections" list`);
@@ -99,6 +100,10 @@ const page = ({ title, description, path, header, main }) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(c.shareText)}">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="${esc(new URL(path, c.url).href)}">
 <link rel="icon" href="icon-dachshund.png" type="image/png" sizes="32x32">
 <link rel="icon" href="${icon}" type="image/svg+xml">
@@ -125,7 +130,7 @@ line();
 `;
 
 const home = page({
-  title: `${c.name} — ${c.tagline}`,
+  title: `${c.name} · ${c.tagline}`,
   description,
   path: "",
   header: `<h1><a href="#">${esc(c.name)}</a></h1>
@@ -140,7 +145,7 @@ ${sectionsHtml(c.sections)}`,
 });
 
 const cv = page({
-  title: `CV — ${c.name}`,
+  title: `CV · ${c.name}`,
   description: `CV of ${c.name}. ${description}`,
   path: "cv.html",
   header: `<h1><a href="index.html">${esc(c.name)}</a></h1>

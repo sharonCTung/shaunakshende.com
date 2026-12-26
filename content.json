@@ -1,8 +1,9 @@
 {
   "name": "Shaunak Shende",
-  "tagline": "Computational Mechanics",
+  "tagline": "Computational Scientist",
+  "shareText": "R&D scientist at Sandia National Laboratories. PhD, Brown University.",
   "url": "https://www.shaunakshende.com/",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "bio": "Computational scientist specializing in finite element analysis, fluid–structure interaction and GPU/high-performance computing (C++, CUDA, MPI). R&D scientist at Sandia National Laboratories. PhD, Brown University, 2025.",
   "links": [
     {

@@ -1,7 +1,7 @@
 // Turns content.json into the website in dist/. No packages needed.
 //   node build.mjs          build once
 //   node build.mjs --serve  build, then preview at http://localhost:4321
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join } from "node:path";
 
@@ -20,11 +20,19 @@ for (const key of ["name", "tagline", "url", "bio", "email"]) {
 need(/^\d{4}-\d{2}-\d{2}$/.test(c.updated), `"updated" must look like 2026-12-25`);
 need(Array.isArray(c.links), `"links" must be a list`);
 need(Array.isArray(c.sections), `"sections" must be a list`);
-for (const l of c.links) need(l.label && isUrl(l.url), `link "${l.label}" needs a label and a full url`);
-for (const s of c.sections) {
+need(Array.isArray(c.cv?.sections), `"cv" needs a "sections" list`);
+need(existsSync(join(root, "public", c.cv.pdf ?? "missing")), `"cv.pdf" must name a file in public/`);
+for (const l of c.links) {
+  // A link is a full url, or the name of a file in public/ or cv.html.
+  const ok = isUrl(l.url) || l.url === "cv.html" || (/^[\w.-]+$/.test(l.url ?? "") && existsSync(join(root, "public", l.url)));
+  need(l.label && ok, `link "${l.label}" needs a label and a full url, or a file name in public/`);
+}
+for (const s of [...c.sections, ...c.cv.sections]) {
   need(s.title && Array.isArray(s.items), `every section needs a "title" and "items"`);
   for (const i of s.items) {
-    need(i.text, `an item in "${s.title}" has no "text"`);
+    // An item is either { text, url } or { title, org, dates, group, bullets }.
+    need(i.text || (i.title && i.org && i.dates && Array.isArray(i.bullets)),
+      `an item in "${s.title}" needs "text", or "title", "org", "dates" and "bullets"`);
     need(i.url === undefined || isUrl(i.url), `bad url in "${s.title}": ${i.url}`);
   }
 }
@@ -48,42 +56,77 @@ const person = {
   sameAs: c.links.filter((l) => l.label !== "CV").map((l) => l.url),
 };
 
-const html = `<!DOCTYPE html>
+const itemHtml = (i) =>
+  i.text
+    ? `<p class="item">${rich(i.text)}${i.url ? ` ${link(i.url, i.url)}` : ""}</p>`
+    : `<div class="entry">
+<h3>${esc(i.title)}</h3>
+<p>${esc(i.org)}, ${esc(i.dates)}</p>
+${i.group ? `<p>${esc(i.group)}</p>\n` : ""}<ul>
+${i.bullets.map((t) => `<li>${rich(t)}</li>`).join("\n")}
+</ul>
+</div>`;
+const sectionsHtml = (sections) =>
+  sections
+    .map((s) => `<section>\n<h2>${esc(s.title)}</h2>\n${s.items.map(itemHtml).join("\n")}\n</section>`)
+    .join("\n");
+
+// The tab icon: black in light mode, white in dark mode. It is written into the page
+// so browsers never show an old copy. The PNG is for browsers without SVG icons.
+const icon = `data:image/svg+xml,${encodeURIComponent(readFileSync(join(root, "public/icon-dachshund.svg"), "utf8"))}`;
+
+const page = ({ title, description, path, main }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(`${c.name} — ${c.tagline}`)}</title>
+<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(c.url)}">
-<link rel="icon" href="favicon.png" type="image/png">
+<link rel="canonical" href="${esc(new URL(path, c.url).href)}">
+<link rel="icon" href="icon-dachshund.png" type="image/png" sizes="32x32">
+<link rel="icon" href="${icon}" type="image/svg+xml">
 <link rel="alternate" href="llms.txt" type="text/plain" title="Plain text version">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>
 </head>
-<body>
+<body${path === "cv.html" ? ' class="cv"' : ""}>
 <main>
-<h1>${esc(c.name)}</h1>
-<p class="bio">${rich(c.bio)}</p>
-<ul class="links">
-${c.links.map((l) => `<li>${link(l.label, l.url)}</li>`).join("\n")}
-<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>
-</ul>
-${c.sections
-  .map(
-    (s) => `<section>
-<h2>${esc(s.title)}</h2>
-${s.items.map((i) => `<p class="item">${rich(i.text)}${i.url ? ` ${link(i.url, i.url)}` : ""}</p>`).join("\n")}
-</section>`,
-  )
-  .join("\n")}
+${main}
 </main>
 <footer>⊛ ${esc(c.name)}, last update: ${m}/${d}/${y}</footer>
 </body>
 </html>
 `;
 
+const home = page({
+  title: `${c.name} — ${c.tagline}`,
+  description,
+  path: "",
+  main: `<h1>${esc(c.name)}</h1>
+<p class="bio">${rich(c.bio)}</p>
+<ul class="links">
+${c.links.map((l) => `<li>${link(l.label, l.url)}</li>`).join("\n")}
+<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>
+</ul>
+${sectionsHtml(c.sections)}`,
+});
+
+const cv = page({
+  title: `CV — ${c.name}`,
+  description: `CV of ${c.name}. ${description}`,
+  path: "cv.html",
+  main: `<h1><a href="index.html">${esc(c.name)}</a></h1>
+<ul class="links">
+<li><a href="${esc(c.cv.pdf)}" target="_blank" rel="noopener">View CV (PDF)</a></li>
+</ul>
+${sectionsHtml(c.cv.sections)}`,
+});
+
 // Plain text copy for AI assistants (llmstxt.org).
+const itemText = (i) =>
+  i.text
+    ? `- ${i.text}${i.url ? ` ${i.url}` : ""}`
+    : `- ${i.title}, ${i.org}, ${i.dates}${i.group ? ` (${i.group})` : ""}\n${i.bullets.map((t) => `  - ${t}`).join("\n")}`;
 const llms = `# ${c.name}
 
 > ${description}
@@ -92,8 +135,8 @@ const llms = `# ${c.name}
 - Email: ${c.email}
 ${c.links.map((l) => `- [${l.label}](${l.url})`).join("\n")}
 
-${c.sections
-  .map((s) => `## ${s.title}\n\n${s.items.map((i) => `- ${i.text}${i.url ? ` ${i.url}` : ""}`).join("\n")}`)
+${[...c.sections, ...c.cv.sections]
+  .map((s) => `## ${s.title}\n\n${s.items.map(itemText).join("\n")}`)
   .join("\n\n")}
 
 Last update: ${c.updated}
@@ -102,12 +145,13 @@ Last update: ${c.updated}
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 cpSync(join(root, "public"), dist, { recursive: true });
-writeFileSync(join(dist, "index.html"), html);
+writeFileSync(join(dist, "index.html"), home);
+writeFileSync(join(dist, "cv.html"), cv);
 writeFileSync(join(dist, "llms.txt"), llms);
 console.log("Built dist/");
 
 if (process.argv.includes("--serve")) {
-  const types = { ".html": "text/html", ".css": "text/css", ".png": "image/png", ".txt": "text/plain", ".pdf": "application/pdf" };
+  const types = { ".html": "text/html", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".txt": "text/plain", ".pdf": "application/pdf" };
   createServer((req, res) => {
     const path = new URL(req.url, "http://localhost").pathname;
     try {

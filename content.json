@@ -3,51 +3,233 @@
   "tagline": "Computational Mechanics",
   "url": "https://www.shaunakshende.com/",
   "updated": "2026-12-25",
-  "bio": "Researcher in [computational mechanics](https://www.brown.edu/academics/engineering/mechanics-solids-research) and fluid/solid interaction with a special interest in numerical methods in engineering. R&D scientist and engineer at Sandia National Laboratories. PhD, Brown University, 2025.",
+  "bio": "Computational scientist specializing in finite element analysis, fluid–structure interaction and GPU/high-performance computing (C++, CUDA, MPI). R&D scientist and engineer at Sandia National Laboratories. PhD, Brown University, 2025.",
   "links": [
-    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=01SL3UYAAAAJ&hl=en" },
-    { "label": "CV", "url": "https://drive.google.com/file/d/1HRqNEFXxvWiwriSRe2qPbyYr9dYKzdyc/view?usp=sharing" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/shaunak-shende-aa1438125/" }
-  ],
-  "email": "shaunak_shende@brown.edu",
-  "sections": [
     {
-      "title": "Publications",
-      "items": [
-        {
-          "text": "Nguyen, Hoang, Shaunak Shende, and Yuri Bazilevs. 2025. “An Efficient Naturally Sharpened Stabilized Multiphase Flow Formulation for Modeling Underwater Explosions.” Computational Mechanics 76 (5): 1401–1421.",
-          "url": "https://doi.org/10.1007/s00466-025-02654-w"
-        },
-        {
-          "text": "Shende, Shaunak, Hoang Nguyen, and Yuri Bazilevs. 2025. “Isogeometric Analysis of Underwater Explosion Fluid–Structure Interaction (UNDEX-FSI).” Computational Mechanics 76 (2): 449–467.",
-          "url": "https://doi.org/10.1007/s00466-025-02607-3"
-        },
-        {
-          "text": "Shende, Shaunak, and Yuri Bazilevs. 2023. “A New Stabilized Formulation for the Simulation of Underwater Explosions Using Isogeometric Analysis.” Computer Methods in Applied Mechanics and Engineering 417 (December): 116324.",
-          "url": "https://doi.org/10.1016/j.cma.2023.116324"
-        },
-        {
-          "text": "Behzadinasab, Masoud, Shaunak Shende, Georgios Moutsanidis, and Yuri Bazilevs. 2023. “Immersed Coupling of Isogeometric Analysis and Peridynamics for Blast Fluid-Structure Interaction Simulation.” In Frontiers in Computational Fluid-Structure Interaction and Flow Simulation, 1–31. Springer.",
-          "url": "https://doi.org/10.1007/978-3-031-36942-1_1"
-        },
-        {
-          "text": "Shende, Shaunak, Masoud Behzadinasab, Georgios Moutsanidis, and Yuri Bazilevs. 2022. “Simulating Air Blast on Concrete Structures Using the Volumetric Penalty Coupling of Isogeometric Analysis and Peridynamics.” Mathematical Models and Methods in Applied Sciences 32 (12): 2477–2496.",
-          "url": "https://doi.org/10.1142/S0218202522500580"
-        },
-        {
-          "text": "Bazilevs, Yuri, David Kamensky, Georgios Moutsanidis, and Shaunak Shende. 2020. “Residual-Based Shock Capturing in Solids.” Computer Methods in Applied Mechanics and Engineering 358 (January): 112638.",
-          "url": "https://doi.org/10.1016/j.cma.2019.112638"
-        },
-        {
-          "text": "Shende R., Shaunak. “Analysis of Shock Capturing Techniques in Hot-Spot Formation within Shock-Sensitive Porous Media.” Brown University, 2019. (Senior Thesis)"
-        },
-        {
-          "text": "Shende R., Shaunak. CFD for Designing Arrays of Hydrokinetic Turbines. Poster presented at: UTRA Summer Research Symposium; 2018 Aug 2-3; Providence, RI."
-        },
-        {
-          "text": "Shende R., Shaunak, Fisher, J., Smith, S. The Production of a Nanotriangle Lattice for use in Metal-Enhanced Upconversion of Light. Poster presented at: South Dakota Academy of Science annual Conference; 2014 April; Rapid City, SD. Abstract published in Conference Proceedings."
-        }
-      ]
+      "label": "CV",
+      "url": "cv.html"
+    },
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=01SL3UYAAAAJ&hl=en"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/shaunak-shende-aa1438125/"
     }
-  ]
+  ],
+  "email": "shaunak_shende@alumni.brown.edu",
+  "sections": [],
+  "cv": {
+    "pdf": "cv.pdf",
+    "sections": [
+      {
+        "title": "Experience",
+        "items": [
+          {
+            "title": "Senior R&D Scientist and Engineer in Computer Science",
+            "org": "Sandia National Laboratories",
+            "dates": "June 2025 – Present",
+            "group": "Computational Shock Physics",
+            "bullets": [
+              "Develop GPU-accelerated computational mechanics software and fluid–structure coupling methods."
+            ]
+          },
+          {
+            "title": "Visiting Scholar",
+            "org": "Brown University",
+            "dates": "June 2025 – Present",
+            "group": "Yuri Bazilevs’ Computational Mechanics Research Group",
+            "bullets": [
+              "Help mentor a Ph.D. student on research that extends my doctoral work."
+            ]
+          },
+          {
+            "title": "Graduate Research Fellow",
+            "org": "Brown University",
+            "dates": "July 2019 – May 2025",
+            "group": "Yuri Bazilevs’ Computational Mechanics Research Group",
+            "bullets": [
+              "Engineered a high-fidelity predictive computational framework in C++ to simulate material response to blast events, enhancing the design of targeted vehicles and key infrastructure. This is a fully coupled 3D fluid-structure interaction (FSI) code, available on GitHub by request.",
+              "Published five peer-reviewed journal papers in the top journals in computational mechanics, including four first-author papers. Authored a chapter in a book showcasing research by top researchers under 40.",
+              "Key contributions to the theory of computational mechanics include: New multiphase flow formulations (IGA-LS and NSLS), Meshfree FSI using bond-stabilized Peridynamics, UNDEX-FSI coupling shells and new multiphase flow technology.",
+              "Deployed my code on HPC systems at Brown University (Oscar), Stony Brook University (Seawulf), Texas Advanced Computing Center (TACC)."
+            ]
+          },
+          {
+            "title": "Computational Solid Mechanics R&D Intern (Year Round)",
+            "org": "Sandia National Laboratories",
+            "dates": "June 2021 – June 2025",
+            "group": "Computational Solid Mechanics",
+            "bullets": [
+              "Collaborated in the development of a new C++ library to efficiently couple separate MPI-parallelized codes as a user. This allows engineers to couple separate established simulation codes (typically a fluid and solid solver) rapidly to address engineering challenges and cut down lag time in code development and validation.",
+              "Integrated this new MPI coupler into my FSI code, providing an example of coupling between an Eulerian fluid mechanics formulation and Lagrangian meshfree methods using TeMPI."
+            ]
+          },
+          {
+            "title": "Computational Research Scientist Intern (Engineering Simulation)",
+            "org": "Naval Undersea Warfare Center (NUWC), Newport, RI",
+            "dates": "May 2023 – August 2023",
+            "group": "Signal Processing and Algorithm Development",
+            "bullets": [
+              "Brought my doctoral fluid–structure interaction code to NUWC Newport for use by its engineers."
+            ]
+          },
+          {
+            "title": "Undergraduate Research Assistant",
+            "org": "Brown University",
+            "dates": "January 2018 – August 2018",
+            "group": "Shreyas Mandre Fluid Mechanics and Renewable Energy Lab",
+            "bullets": [
+              "Initiated a computational study on the effects of wind turbine array arrangement on efficiency, using vertical axis wind turbines (VAWT) to complement experimental wind tunnel work. Developed a COMSOL model of a VAWT array during this project, laying the groundwork for subsequent computational research. Presented findings at the undergraduate engineering research symposium."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Education",
+        "items": [
+          {
+            "title": "Ph.D. Computational Mechanics",
+            "org": "Brown University",
+            "dates": "July 2019 – May 2025",
+            "bullets": [
+              "Minors: Applied Mathematics, Fluid Mechanics. GPA: 3.97/4.00.",
+              "Dissertation: “Advances in Computational Methods for the Simulation of Extreme Events.”",
+              "Relevant coursework: Scientific Computing in C++, Computational Methods in Structural Mechanics, Computational Fluid Dynamics.",
+              "Outstanding Teaching Assistant Award from the School of Engineering."
+            ]
+          },
+          {
+            "title": "Sc.B. Mechanical Engineering, A.B. Applied Mathematics",
+            "org": "Brown University",
+            "dates": "September 2015 – May 2019",
+            "bullets": [
+              "Relevant coursework: Numerical Methods for Partial Differential Equations I & II, Fluid Mechanics, Advanced Fluid Mechanics, Computational Probability and Statistics.",
+              "Elected to Sigma Xi. Karen T. Romer Undergraduate Research and Teaching Award."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Skills",
+        "items": [
+          {
+            "text": "Scientific programming (C++, C, MPI, Python, Fortran, OpenMP, CUDA/ROCm) tailored for a variety of HPC architectures."
+          },
+          {
+            "text": "Experienced in multi-physics simulation and numerical methods for general PDEs. Skilled in FEM, IGA, CFD, and computational probability."
+          },
+          {
+            "text": "Proficient in production simulation software (COMSOL, Abaqus, Ansys, LS-Dyna, SABLE, Sierra, Peridigm) and adaptable to new tools."
+          },
+          {
+            "text": "Strong communicator, adept at tailoring presentations to diverse audiences. Experienced in leading projects and collaborating within cross-disciplinary teams."
+          }
+        ]
+      },
+      {
+        "title": "Publications",
+        "items": [
+          {
+            "text": "Nguyen, Hoang, Shaunak Shende, and Yuri Bazilevs. 2025. “An Efficient Naturally Sharpened Stabilized Multiphase Flow Formulation for Modeling Underwater Explosions.” Computational Mechanics 76 (5): 1401–1421.",
+            "url": "https://doi.org/10.1007/s00466-025-02654-w"
+          },
+          {
+            "text": "Shende, Shaunak, Hoang Nguyen, and Yuri Bazilevs. 2025. “Isogeometric Analysis of Underwater Explosion Fluid–Structure Interaction (UNDEX-FSI).” Computational Mechanics 76 (2): 449–467.",
+            "url": "https://doi.org/10.1007/s00466-025-02607-3"
+          },
+          {
+            "text": "Shende, Shaunak, and Yuri Bazilevs. 2023. “A New Stabilized Formulation for the Simulation of Underwater Explosions Using Isogeometric Analysis.” Computer Methods in Applied Mechanics and Engineering 417 (December): 116324.",
+            "url": "https://doi.org/10.1016/j.cma.2023.116324"
+          },
+          {
+            "text": "Behzadinasab, Masoud, Shaunak Shende, Georgios Moutsanidis, and Yuri Bazilevs. 2023. “Immersed Coupling of Isogeometric Analysis and Peridynamics for Blast Fluid-Structure Interaction Simulation.” In Frontiers in Computational Fluid-Structure Interaction and Flow Simulation, 1–31. Springer.",
+            "url": "https://doi.org/10.1007/978-3-031-36942-1_1"
+          },
+          {
+            "text": "Shende, Shaunak, Masoud Behzadinasab, Georgios Moutsanidis, and Yuri Bazilevs. 2022. “Simulating Air Blast on Concrete Structures Using the Volumetric Penalty Coupling of Isogeometric Analysis and Peridynamics.” Mathematical Models and Methods in Applied Sciences 32 (12): 2477–2496.",
+            "url": "https://doi.org/10.1142/S0218202522500580"
+          },
+          {
+            "text": "Bazilevs, Yuri, David Kamensky, Georgios Moutsanidis, and Shaunak Shende. 2020. “Residual-Based Shock Capturing in Solids.” Computer Methods in Applied Mechanics and Engineering 358 (January): 112638.",
+            "url": "https://doi.org/10.1016/j.cma.2019.112638"
+          },
+          {
+            "text": "Shende R., Shaunak. “Analysis of Shock Capturing Techniques in Hot-Spot Formation within Shock-Sensitive Porous Media.” Brown University, 2019. (Senior Thesis)"
+          },
+          {
+            "text": "Shende R., Shaunak. CFD for Designing Arrays of Hydrokinetic Turbines. Poster presented at: UTRA Summer Research Symposium; 2018 Aug 2-3; Providence, RI."
+          },
+          {
+            "text": "Shende R., Shaunak, Fisher, J., Smith, S. The Production of a Nanotriangle Lattice for use in Metal-Enhanced Upconversion of Light. Poster presented at: South Dakota Academy of Science annual Conference; 2014 April; Rapid City, SD. Abstract published in Conference Proceedings."
+          }
+        ]
+      },
+      {
+        "title": "Presentations",
+        "items": [
+          {
+            "text": "Shende, S., Bazilevs, Y., New techniques for multi-component flows in IGA. Talk at USNCCM 2023."
+          },
+          {
+            "text": "Shende, S., Behzadinasab, M., Moutsanidis, G., Bazilevs, Y., Underwater Explosion (UNDEX) and Air-Blast Fluid Structure Interaction using Penalty and Strongly coupled Immersed-IGA-Peridynamics. Keynote talk at WCCM-APCOM 2022 (Minisymposia on Fluid-Structure Interaction, Contact and Interfaces)."
+          },
+          {
+            "text": "Shende, S., Behzadinasab, M., Moutsanidis, G., Bazilevs, Y., Underwater and Air-Blast Structure Interaction using the Immersed Approach. Talk at IMECE 2021."
+          }
+        ]
+      },
+      {
+        "title": "Service and Teaching",
+        "items": [
+          {
+            "title": "Head Teaching Assistant",
+            "org": "Brown University",
+            "dates": "September 2019 – December 2024",
+            "group": "Heat and Mass Transfer; Fuels, Energy and the Environment",
+            "bullets": [
+              "Primary instructor on computational modeling sections of courses. Taught classes on finite element modeling of heat transfer and chemical processes using COMSOL and ASPEN.",
+              "Wrote assignments and provided detailed feedback on student work. Consulted on and judged student projects, guiding students to achieve high-quality results in projects and labs.",
+              "Received excellent teaching evaluations, averaging a rating of 4.9/5.0 over eight semesters of instruction."
+            ]
+          },
+          {
+            "title": "Dean of the College Tutor",
+            "org": "Brown University",
+            "dates": "September 2016 – December 2018",
+            "bullets": [
+              "Prepared one to three hour weekly lessons delivered to peers to supplement classwork in the courses “Applied Partial/Ordinary Differential Equations” & “Methods of Applied Mathematics I, II”.",
+              "Meetings consisted of group problem solving and lecture to supplement classwork."
+            ]
+          },
+          {
+            "title": "Engineering Peer Mentor",
+            "org": "Brown University",
+            "dates": "September 2016 – December 2018",
+            "bullets": [
+              "Instructed student groups in the “Intro to Engineering” course to complete course labs and design projects.",
+              "Introduced first-year students to basic woodworking, metalworking, and safe use of tools in the machine shop."
+            ]
+          },
+          {
+            "title": "Volunteer Teaching Assistant",
+            "org": "Brown University, Swearer Center for Public Service",
+            "dates": "September 2015 – May 2016",
+            "bullets": [
+              "Provided hands-on teaching assistance and personal mentorship for physics students at Hope High School to improve outcomes for underserved students in Rhode Island public schools."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Other Activities",
+        "items": [
+          {
+            "text": "Brown Space Engineering (CubeSat battery work), FIRST Robotics (Team 4593, sponsored by Caterpillar), Undergraduate TA for ENGN0040 (Dynamics and Vibration 2016) and ENGN0810 (Fluid Mechanics 2018)."
+          }
+        ]
+      }
+    ]
+  }
 }

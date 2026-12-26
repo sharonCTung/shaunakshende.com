@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 1.500 60.500 60.500">
+<style>.dog { color: #000; } @media (prefers-color-scheme: dark) { .dog { color: #fff; } }</style>
+<mask id="ear" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<rect width="64" height="64" fill="#fff"/>
+<path d="M43.500 17C39 17 36.500 23 37.500 29C38 32 42.500 32 43.500 28.500C44.500 25 46.500 21 43.500 17Z" fill="none" stroke="#000" stroke-width="1.500"/>
+</mask>
+<g class="dog" mask="url(#ear)" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 33C6 30 4.500 26 4.500 21" fill="none" stroke-width="3"/>
+<rect x="7" y="30" width="42" height="14" rx="7" stroke="none"/>
+<path d="M38 32L43 20L51 24L49 38Z" stroke-width="2"/>
+<path d="M42 21C42 15.500 48 14 51.500 17L60 21.500C62 23 61 26 58.500 26L49 27Z" stroke-width="1"/>
+<path d="M12 40V49H15.500M19 41V49H22.500M39 41V49H42.500M45.500 40V49H49" fill="none" stroke-width="4"/>
+<path d="M43.500 17C39 17 36.500 23 37.500 29C38 32 42.500 32 43.500 28.500C44.500 25 46.500 21 43.500 17Z" stroke="none"/>
+</g>
+</svg>

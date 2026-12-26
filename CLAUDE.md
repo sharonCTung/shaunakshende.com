@@ -1,13 +1,13 @@
 # shaunakshende.com
 
-Shaunak Shende's personal website: one static page, no packages.
+Shaunak Shende's personal website: two static pages (home and CV), no packages.
 
 ## Where things are
 
-- `content.json`: every word and link on the site. Most requests only touch this file.
+- `content.json`: every word and link on the site. Most requests only touch this file. `sections` is the home page; `cv.sections` is the CV page, where publications live.
 - `public/style.css`: the design. Fonts, colors and page width are the variables at the top.
-- `public/`: files copied to the site as they are (favicon, a CV PDF if one is added).
-- `build.mjs`: turns `content.json` into `dist/index.html` and `dist/llms.txt`.
+- `public/`: files copied to the site as they are (favicon, and `cv.pdf`, the public CV). A link in `content.json` can name one of these files.
+- `build.mjs`: turns `content.json` into `dist/index.html`, `dist/cv.html` and `dist/llms.txt`.
 - `dist/`: generated. Never edit it.
 
 ## Making a change
@@ -19,8 +19,10 @@ Shaunak Shende's personal website: one static page, no packages.
 
 ## Rules
 
+- The CV page and `public/cv.pdf` are separate: a change to one usually needs the same change in the other. The PDF is built outside this repository.
+- `public/cv.pdf` must be the public CV, with no phone number. Never replace it with a full resume.
 - This repository is public. No phone number, home address, job search notes or unpublished work.
 - Do not invent facts. Check publication details against the DOI.
 - Publications are newest first, in the citation style already used, with the DOI link in `url`.
-- To add a section, add another `{ "title", "items" }` to `sections`. `bio` and item text accept `[label](https://...)` links.
+- To add a section, add another `{ "title", "items" }` to `sections`. An item is `{ "text", "url" }` or `{ "title", "org", "dates", "group", "bullets" }` (`url` and `group` are optional). `bio` and item text accept `[label](https://...)` links.
 - Keep the design plain: one column, Times, no scripts.

@@ -1,0 +1,53 @@
+{
+  "name": "Shaunak Shende",
+  "tagline": "Computational Mechanics",
+  "url": "https://www.shaunakshende.com/",
+  "updated": "2026-12-25",
+  "bio": "Researcher in [computational mechanics](https://www.brown.edu/academics/engineering/mechanics-solids-research) and fluid/solid interaction with a special interest in numerical methods in engineering. PhD, Brown University, 2025.",
+  "links": [
+    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=01SL3UYAAAAJ&hl=en" },
+    { "label": "CV", "url": "https://drive.google.com/file/d/1HRqNEFXxvWiwriSRe2qPbyYr9dYKzdyc/view?usp=sharing" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/shaunak-shende-aa1438125/" }
+  ],
+  "email": "shaunak_shende@brown.edu",
+  "sections": [
+    {
+      "title": "Publications",
+      "items": [
+        {
+          "text": "Nguyen, Hoang, Shaunak Shende, and Yuri Bazilevs. 2025. “An Efficient Naturally Sharpened Stabilized Multiphase Flow Formulation for Modeling Underwater Explosions.” Computational Mechanics 76 (5): 1401–1421.",
+          "url": "https://doi.org/10.1007/s00466-025-02654-w"
+        },
+        {
+          "text": "Shende, Shaunak, Hoang Nguyen, and Yuri Bazilevs. 2025. “Isogeometric Analysis of Underwater Explosion Fluid–Structure Interaction (UNDEX-FSI).” Computational Mechanics 76 (2): 449–467.",
+          "url": "https://doi.org/10.1007/s00466-025-02607-3"
+        },
+        {
+          "text": "Shende, Shaunak, and Yuri Bazilevs. 2023. “A New Stabilized Formulation for the Simulation of Underwater Explosions Using Isogeometric Analysis.” Computer Methods in Applied Mechanics and Engineering 417 (December): 116324.",
+          "url": "https://doi.org/10.1016/j.cma.2023.116324"
+        },
+        {
+          "text": "Behzadinasab, Masoud, Shaunak Shende, Georgios Moutsanidis, and Yuri Bazilevs. 2023. “Immersed Coupling of Isogeometric Analysis and Peridynamics for Blast Fluid-Structure Interaction Simulation.” In Frontiers in Computational Fluid-Structure Interaction and Flow Simulation, 1–31. Springer.",
+          "url": "https://doi.org/10.1007/978-3-031-36942-1_1"
+        },
+        {
+          "text": "Shende, Shaunak, Masoud Behzadinasab, Georgios Moutsanidis, and Yuri Bazilevs. 2022. “Simulating Air Blast on Concrete Structures Using the Volumetric Penalty Coupling of Isogeometric Analysis and Peridynamics.” Mathematical Models and Methods in Applied Sciences 32 (12): 2477–2496.",
+          "url": "https://doi.org/10.1142/S0218202522500580"
+        },
+        {
+          "text": "Bazilevs, Yuri, David Kamensky, Georgios Moutsanidis, and Shaunak Shende. 2020. “Residual-Based Shock Capturing in Solids.” Computer Methods in Applied Mechanics and Engineering 358 (January): 112638.",
+          "url": "https://doi.org/10.1016/j.cma.2019.112638"
+        },
+        {
+          "text": "Shende R., Shaunak. “Analysis of Shock Capturing Techniques in Hot-Spot Formation within Shock-Sensitive Porous Media.” Brown University, 2019. (Senior Thesis)"
+        },
+        {
+          "text": "Shende R., Shaunak. CFD for Designing Arrays of Hydrokinetic Turbines. Poster presented at: UTRA Summer Research Symposium; 2018 Aug 2-3; Providence, RI."
+        },
+        {
+          "text": "Shende R., Shaunak, Fisher, J., Smith, S. The Production of a Nanotriangle Lattice for use in Metal-Enhanced Upconversion of Light. Poster presented at: South Dakota Academy of Science annual Conference; 2014 April; Rapid City, SD. Abstract published in Conference Proceedings."
+        }
+      ]
+    }
+  ]
+}
